@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Subway Surfers — Web Runner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <canvas id="gameCanvas"></canvas>
+
+    <header class="hud" aria-label="Game status">
+      <div class="hud-pill">
+        <span class="hud-label">SCORE</span>
+        <span id="scoreValue" class="hud-value">0</span>
+      </div>
+      <div class="hud-pill hud-coins">
+        <span class="hud-label">COINS</span>
+        <span id="coinValue" class="hud-value">0</span>
+      </div>
+      <div class="hud-pill">
+        <span class="hud-label">BEST</span>
+        <span id="bestValue" class="hud-value">0</span>
+      </div>
+      <div class="hud-actions">
+        <button id="soundBtn" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="pauseBtn" class="icon-btn" type="button" title="Pause Game" aria-label="Pause Game">⏸</button>
+      </div>
+    </header>
+
+    <div id="powerupBanner" class="powerup-banner hidden" aria-live="polite">
+      <span id="powerupText">⚡ HOVERBOARD ACTIVE</span>
+      <div class="powerup-bar-track">
+        <div id="powerupBarFill" class="powerup-bar-fill"></div>
+      </div>
+    </div>
+
+    <div id="startOverlay" class="overlay">
+      <div class="card">
+        <p class="eyebrow">ARCADE ENDLESS RUNNER</p>
+        <h1>SUBWAY <span>SURFERS</span></h1>
+        <p class="subtitle">Dodge trains &amp; barriers, jump high, slide low, and grab coins.</p>
+        <div class="controls-grid">
+          <div><kbd>←</kbd> <kbd>→</kbd> or Swipe: Switch Lane</div>
+          <div><kbd>↑</kbd> or Swipe Up: Jump</div>
+          <div><kbd>↓</kbd> or Swipe Down: Roll / Slide</div>
+          <div><kbd>H</kbd> / Double-Tap: Hoverboard</div>
+        </div>
+        <button id="startBtn" class="primary-btn" type="button">START RUN</button>
+      </div>
+    </div>
+
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="card">
+        <h2>PAUSED</h2>
+        <p class="subtitle">Catch your breath before hitting the tracks again.</p>
+        <div class="btn-row">
+          <button id="resumeBtn" class="primary-btn" type="button">RESUME</button>
+          <button id="restartPauseBtn" class="secondary-btn" type="button">RESTART</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameOverOverlay" class="overlay hidden">
+      <div class="card">
+        <p class="eyebrow danger-text">BUSTED ON THE TRACKS</p>
+        <h2>RUN OVER</h2>
+        <div class="stats-summary">
+          <div class="stat-box">
+            <span class="stat-label">Final Score</span>
+            <span id="finalScore" class="stat-num">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Coins</span>
+            <span id="finalCoins" class="stat-num">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">High Score</span>
+            <span id="finalBest" class="stat-num">0</span>
+          </div>
+        </div>
+        <button id="restartBtn" class="primary-btn" type="button">RUN AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
